@@ -263,8 +263,20 @@ def effective_fusion(df, model, model_name, fusion_type):
         dres[key].append(np.array(dcur[key]))
     # early fusion
     if "early_fusion" in fusion_type and model_name in hasearly:
-        curhs = [torch.tensor(curh).float().to(device) for curh in curhs]
-        curr = torch.tensor(curr).long().to(device)
+        # curhs = [torch.tensor(curh).float().to(device) for curh in curhs]
+        # curr = torch.tensor(curr).long().to(device)
+        curhs = torch.as_tensor(
+            np.array(curhs),
+            dtype=torch.float32,
+            device=device
+        )
+
+        curr = torch.as_tensor(
+            curr,
+            dtype=torch.long,
+            device=device
+        )
+
         p = early_fusion(curhs, model, model_name)
         dres.setdefault("early_trues", [])
         dres["early_trues"].append(curr.cpu().numpy())
